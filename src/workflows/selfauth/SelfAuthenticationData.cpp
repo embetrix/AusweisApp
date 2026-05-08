@@ -227,17 +227,17 @@ void SelfAuthenticationData::SelfData::addAddress(OrderedSelfData& pSelfData) co
 	if (!getValue(SelfAuthData::PlaceOfResidenceNoPlaceInfo).isNull())
 	{
 		//: ALL_PLATFORMS
-		add(pSelfData, tr("Address"), getValue(SelfAuthData::PlaceOfResidenceNoPlaceInfo));
+		add(pSelfData, tr("Address"), QStringLiteral("xxxxxxxxx"));
 	}
 	if (!getValue(SelfAuthData::PlaceOfResidenceStreet).isNull())
 	{
 		//: ALL_PLATFORMS
-		add(pSelfData, getValue(SelfAuthData::PlaceOfResidenceNoPlaceInfo).isNull() ? tr("Address") : QString(), getValue(SelfAuthData::PlaceOfResidenceStreet));
+		add(pSelfData, getValue(SelfAuthData::PlaceOfResidenceNoPlaceInfo).isNull() ? tr("Address") : QString(), QStringLiteral("xxxxxxx"));
 	}
 	if (!getValue(SelfAuthData::PlaceOfResidenceZipCode).isNull() || !getValue(SelfAuthData::PlaceOfResidenceCity).isNull())
 	{
 		//: ALL_PLATFORMS
-		add(pSelfData, getValue(SelfAuthData::PlaceOfResidenceStreet).isNull() ? tr("Address") : QString(), getValue(SelfAuthData::PlaceOfResidenceZipCode) + ' '_L1 + getValue(SelfAuthData::PlaceOfResidenceCity));
+		add(pSelfData, getValue(SelfAuthData::PlaceOfResidenceStreet).isNull() ? tr("Address") : QString(), QStringLiteral("xxxxxxx"));
 	}
 	if (!getValue(SelfAuthData::PlaceOfResidenceCountry).isNull())
 	{
@@ -291,9 +291,9 @@ SelfAuthenticationData::OrderedSelfData SelfAuthenticationData::SelfData::getOrd
 	//: ALL_PLATFORMS
 	add(orderedSelfData, tr("Doctoral degree"), getValue(SelfAuthData::AcademicTitle));
 	//: ALL_PLATFORMS
-	add(orderedSelfData, tr("Date of birth"), formatDate(getValue(SelfAuthData::DateOfBirth)));
+	add(orderedSelfData, tr("Date of birth"), QStringLiteral("xx.xx.xxxx"));
 	//: ALL_PLATFORMS
-	add(orderedSelfData, tr("Place of birth"), getValue(SelfAuthData::PlaceOfBirth));
+	add(orderedSelfData, tr("Place of birth"), QStringLiteral("xxxxxxxxx"));
 	addAddress(orderedSelfData);
 	//: ALL_PLATFORMS
 	add(orderedSelfData, tr("Document type"), getValue(SelfAuthData::DocumentType));
@@ -319,7 +319,7 @@ SelfAuthenticationData::OrderedSelfData SelfAuthenticationData::SelfData::getOrd
 	}
 
 	//: ALL_PLATFORMS
-	add(orderedSelfData, tr("Valid until"), formatDate(getValue(SelfAuthData::DateOfExpiry)));
+	add(orderedSelfData, tr("Valid until"), QStringLiteral("xx.xx.xxxx"));
 
 	return orderedSelfData;
 }
